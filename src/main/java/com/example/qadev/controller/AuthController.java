@@ -7,6 +7,7 @@ import com.example.qadev.dto.LoginRequest;
 import com.example.qadev.dto.RegisterRequest;
 import com.example.qadev.model.ApiSuccessResponse;
 import com.example.qadev.service.AuthService;
+import com.example.qadev.model.LoginResponse;
 
 import jakarta.validation.Valid;
 
@@ -24,8 +25,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ApiSuccessResponse login(@Valid @RequestBody LoginRequest request) {
-        String message = authService.login(request);
-        return new ApiSuccessResponse("success", message);
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 }

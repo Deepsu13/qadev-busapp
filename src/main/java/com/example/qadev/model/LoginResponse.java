@@ -1,18 +1,38 @@
 package com.example.qadev.model;
 
-	public class LoginResponse {
-	    private String status;
-	    private String message;
-	    private String role;
+public class LoginResponse {
 
-	    public LoginResponse(String status, String message, String role) {
-	        this.status = status;
-	        this.message = message;
-	        this.role = role;
-	    }
+    private String status;
+    private String message;
+    private String token;
 
-	    public String getStatus() { return status; }
-	    public String getMessage() { return message; }
-	    public String getRole() { return role; }
-	}
+    public LoginResponse(String status, String message, String token) {
+        this.status = status;
+        this.message = message;
+        this.token = token;
+    }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+}

@@ -6,9 +6,12 @@
 
 import com.example.qadev.dto.LoginRequest;
 import com.example.qadev.dto.RegisterRequest;
-	import com.example.qadev.model.User;
+import com.example.qadev.enums.Role;
+import com.example.qadev.model.User;
 	import com.example.qadev.repository.UserRepository;
 	import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+	import com.example.qadev.model.LoginResponse;
+	import com.example.qadev.security.JwtUtil;
 
 	@Service
 	public class AuthService {
@@ -17,6 +20,9 @@ import com.example.qadev.dto.RegisterRequest;
 	    @Autowired
 	    private UserRepository userRepository;
 
+	    @Autowired
+	    private JwtUtil jwtUtil; 
+	    
 	    public String register(RegisterRequest request) {
 
 	        // Check password match
@@ -46,13 +52,14 @@ import com.example.qadev.dto.RegisterRequest;
 	      //  user.setPasswordHash(request.getPassword());
 	        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
 
+	        user.setRole(Role.USER);
 	        // Save to database
 	        userRepository.save(user);
 
 	        return "Registration successful";
 	    }
 	    
-	    public String login(LoginRequest request) {
+	    public LoginResponse login(LoginRequest request) {
 
 	        User user = userRepository.findByEmail(request.getEmail())
 	                .orElseThrow(() -> new RuntimeException("Invalid email or password"));
@@ -61,7 +68,13 @@ import com.example.qadev.dto.RegisterRequest;
 	            throw new RuntimeException("Invalid email or password");
 	        }
 
-	        return "Login successful";
+	        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+
+	        return new LoginResponse(
+	                "success",
+	                "Login successful",
+	                token
+	        );
 	    }
 	}
 
